@@ -1,0 +1,700 @@
+{
+  "info": {
+    "_postman_id": "8f3c2d1e-6a4b-4c7e-9d2a-5b1e0f7a9c33",
+    "name": "API Productos - Marco Antonio Ramírez González",
+    "description": "Documentación del CRUD de productos (Node.js + Express + Sequelize + PostgreSQL).\n\nAntes de usarla, levanta el servidor (`npm run dev`) y ajusta la variable `base_url` si tu puerto es distinto de 4000. La variable `product_id` indica el producto sobre el que operan GetAProduct, PutProduct y PatchAvailabilityProduct.\n\nCada petición incluye ejemplos guardados (éxito y error) que se pueden consultar sin tener el servidor encendido.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Products",
+      "description": "Endpoints del módulo de productos.",
+      "item": [
+        {
+          "name": "GetAllProducts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "description": "Obtiene el **listado completo** de productos, ordenados por `id` ascendente.\n\n**Parámetros:** ninguno.\n\n**Devuelve:**\n- `200 OK` → `{ \"data\": [ {producto}, ... ] }` (arreglo vacío si no hay registros).\n- `500 Internal Server Error` → `{ \"error\": \"...\" }` si falla la base de datos."
+          },
+          "response": [
+            {
+              "name": "200 OK - Lista de productos",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/products",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                },
+                "description": "Obtiene el **listado completo** de productos, ordenados por `id` ascendente.\n\n**Parámetros:** ninguno.\n\n**Devuelve:**\n- `200 OK` → `{ \"data\": [ {producto}, ... ] }` (arreglo vacío si no hay registros).\n- `500 Internal Server Error` → `{ \"error\": \"...\" }` si falla la base de datos."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [\n    {\n      \"price\": 3499.99,\n      \"id\": 1,\n      \"name\": \"Monitor 27 pulgadas\",\n      \"availability\": true,\n      \"createdAt\": \"2026-12-03T08:47:15.799Z\",\n      \"updatedAt\": \"2026-12-03T08:47:15.799Z\"\n    },\n    {\n      \"price\": 899,\n      \"id\": 2,\n      \"name\": \"Teclado mecánico\",\n      \"availability\": true,\n      \"createdAt\": \"2026-12-03T08:47:15.813Z\",\n      \"updatedAt\": \"2026-12-03T08:47:15.813Z\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "200 OK - Lista vacía",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/products",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                },
+                "description": "Obtiene el **listado completo** de productos, ordenados por `id` ascendente.\n\n**Parámetros:** ninguno.\n\n**Devuelve:**\n- `200 OK` → `{ \"data\": [ {producto}, ... ] }` (arreglo vacío si no hay registros).\n- `500 Internal Server Error` → `{ \"error\": \"...\" }` si falla la base de datos."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": []\n}"
+            },
+            {
+              "name": "500 Error interno",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/products",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                },
+                "description": "Obtiene el **listado completo** de productos, ordenados por `id` ascendente.\n\n**Parámetros:** ninguno.\n\n**Devuelve:**\n- `200 OK` → `{ \"data\": [ {producto}, ... ] }` (arreglo vacío si no hay registros).\n- `500 Internal Server Error` → `{ \"error\": \"...\" }` si falla la base de datos."
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"No se pudieron obtener los productos\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GetAProduct",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/products/{{product_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{product_id}}"
+              ]
+            },
+            "description": "Obtiene el **detalle de un producto** por su identificador.\n\n**Parámetros de ruta:**\n- `id` (integer, obligatorio): identificador del producto. En esta colección se toma de la variable `{{product_id}}`.\n\n**Devuelve:**\n- `200 OK` → `{ \"data\": {producto} }`\n- `400 Bad Request` → el `id` no es un número entero.\n- `404 Not Found` → no existe un producto con ese `id`."
+          },
+          "response": [
+            {
+              "name": "200 OK - Producto encontrado",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/products/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "1"
+                  ]
+                },
+                "description": "Obtiene el **detalle de un producto** por su identificador.\n\n**Parámetros de ruta:**\n- `id` (integer, obligatorio): identificador del producto. En esta colección se toma de la variable `{{product_id}}`.\n\n**Devuelve:**\n- `200 OK` → `{ \"data\": {producto} }`\n- `400 Bad Request` → el `id` no es un número entero.\n- `404 Not Found` → no existe un producto con ese `id`."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"price\": 3499.99,\n    \"id\": 1,\n    \"name\": \"Monitor 27 pulgadas\",\n    \"availability\": true,\n    \"createdAt\": \"2026-12-03T08:47:15.799Z\",\n    \"updatedAt\": \"2026-12-03T08:47:15.799Z\"\n  }\n}"
+            },
+            {
+              "name": "404 Not Found - Producto inexistente",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/products/999",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "999"
+                  ]
+                },
+                "description": "Obtiene el **detalle de un producto** por su identificador.\n\n**Parámetros de ruta:**\n- `id` (integer, obligatorio): identificador del producto. En esta colección se toma de la variable `{{product_id}}`.\n\n**Devuelve:**\n- `200 OK` → `{ \"data\": {producto} }`\n- `400 Bad Request` → el `id` no es un número entero.\n- `404 Not Found` → no existe un producto con ese `id`."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Producto no encontrado\"\n}"
+            },
+            {
+              "name": "400 Bad Request - Id inválido",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/products/abc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "abc"
+                  ]
+                },
+                "description": "Obtiene el **detalle de un producto** por su identificador.\n\n**Parámetros de ruta:**\n- `id` (integer, obligatorio): identificador del producto. En esta colección se toma de la variable `{{product_id}}`.\n\n**Devuelve:**\n- `200 OK` → `{ \"data\": {producto} }`\n- `400 Bad Request` → el `id` no es un número entero.\n- `404 Not Found` → no existe un producto con ese `id`."
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"errors\": [\n    {\n      \"type\": \"field\",\n      \"value\": \"abc\",\n      \"msg\": \"El id debe ser un número entero\",\n      \"path\": \"id\",\n      \"location\": \"params\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "PostProducto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "description": "**Crea un nuevo producto.**\n\n**Parámetros:** ninguno en la ruta. Requiere header `Content-Type: application/json`.\n\n**Body (JSON):**\n- `name` (string, obligatorio, máx. 100 caracteres)\n- `price` (number, obligatorio, mayor a 0)\n- `availability` (boolean, opcional; por defecto `true`)\n\n**Devuelve:**\n- `201 Created` → `{ \"data\": {producto creado} }` con su `id` generado.\n- `400 Bad Request` → `{ \"errors\": [...] }` con el detalle de cada campo inválido.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Monitor 27 pulgadas\",\n  \"price\": 3499.99,\n  \"availability\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created - Producto creado",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/products",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                },
+                "description": "**Crea un nuevo producto.**\n\n**Parámetros:** ninguno en la ruta. Requiere header `Content-Type: application/json`.\n\n**Body (JSON):**\n- `name` (string, obligatorio, máx. 100 caracteres)\n- `price` (number, obligatorio, mayor a 0)\n- `availability` (boolean, opcional; por defecto `true`)\n\n**Devuelve:**\n- `201 Created` → `{ \"data\": {producto creado} }` con su `id` generado.\n- `400 Bad Request` → `{ \"errors\": [...] }` con el detalle de cada campo inválido.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Monitor 27 pulgadas\",\n  \"price\": 3499.99,\n  \"availability\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"price\": 3499.99,\n    \"id\": 1,\n    \"name\": \"Monitor 27 pulgadas\",\n    \"availability\": true,\n    \"updatedAt\": \"2026-12-03T08:47:15.799Z\",\n    \"createdAt\": \"2026-12-03T08:47:15.799Z\"\n  }\n}"
+            },
+            {
+              "name": "400 Bad Request - Datos inválidos",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/products",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                },
+                "description": "**Crea un nuevo producto.**\n\n**Parámetros:** ninguno en la ruta. Requiere header `Content-Type: application/json`.\n\n**Body (JSON):**\n- `name` (string, obligatorio, máx. 100 caracteres)\n- `price` (number, obligatorio, mayor a 0)\n- `availability` (boolean, opcional; por defecto `true`)\n\n**Devuelve:**\n- `201 Created` → `{ \"data\": {producto creado} }` con su `id` generado.\n- `400 Bad Request` → `{ \"errors\": [...] }` con el detalle de cada campo inválido.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"\",\n  \"price\": \"abc\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"errors\": [\n    {\n      \"type\": \"field\",\n      \"value\": \"\",\n      \"msg\": \"El nombre del producto no puede ir vacío\",\n      \"path\": \"name\",\n      \"location\": \"body\"\n    },\n    {\n      \"type\": \"field\",\n      \"value\": \"abc\",\n      \"msg\": \"El precio del producto debe ser un número\",\n      \"path\": \"price\",\n      \"location\": \"body\"\n    },\n    {\n      \"type\": \"field\",\n      \"value\": \"abc\",\n      \"msg\": \"El precio debe ser mayor a 0\",\n      \"path\": \"price\",\n      \"location\": \"body\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "PutProduct",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/products/{{product_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{product_id}}"
+              ]
+            },
+            "description": "**Actualiza todos los datos** de un producto existente (reemplazo completo).\n\n**Parámetros de ruta:**\n- `id` (integer, obligatorio): producto a modificar (`{{product_id}}`).\n\n**Body (JSON), los tres campos son obligatorios:**\n- `name` (string), `price` (number > 0), `availability` (boolean)\n\n**Devuelve:**\n- `200 OK` → `{ \"data\": {producto ya actualizado} }`\n- `400 Bad Request` → id o datos inválidos (`{ \"errors\": [...] }`).\n- `404 Not Found` → no existe un producto con ese `id`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Monitor 27 pulgadas 4K\",\n  \"price\": 4299.5,\n  \"availability\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Producto actualizado",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/products/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "1"
+                  ]
+                },
+                "description": "**Actualiza todos los datos** de un producto existente (reemplazo completo).\n\n**Parámetros de ruta:**\n- `id` (integer, obligatorio): producto a modificar (`{{product_id}}`).\n\n**Body (JSON), los tres campos son obligatorios:**\n- `name` (string), `price` (number > 0), `availability` (boolean)\n\n**Devuelve:**\n- `200 OK` → `{ \"data\": {producto ya actualizado} }`\n- `400 Bad Request` → id o datos inválidos (`{ \"errors\": [...] }`).\n- `404 Not Found` → no existe un producto con ese `id`.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Monitor 27 pulgadas 4K\",\n  \"price\": 4299.5,\n  \"availability\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"price\": 4299.5,\n    \"id\": 1,\n    \"name\": \"Monitor 27 pulgadas 4K\",\n    \"availability\": true,\n    \"createdAt\": \"2026-12-03T08:47:15.799Z\",\n    \"updatedAt\": \"2026-12-03T08:47:15.864Z\"\n  }\n}"
+            },
+            {
+              "name": "404 Not Found - Producto inexistente",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/products/999",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "999"
+                  ]
+                },
+                "description": "**Actualiza todos los datos** de un producto existente (reemplazo completo).\n\n**Parámetros de ruta:**\n- `id` (integer, obligatorio): producto a modificar (`{{product_id}}`).\n\n**Body (JSON), los tres campos son obligatorios:**\n- `name` (string), `price` (number > 0), `availability` (boolean)\n\n**Devuelve:**\n- `200 OK` → `{ \"data\": {producto ya actualizado} }`\n- `400 Bad Request` → id o datos inválidos (`{ \"errors\": [...] }`).\n- `404 Not Found` → no existe un producto con ese `id`.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Monitor 27 pulgadas 4K\",\n  \"price\": 4299.5,\n  \"availability\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Producto no encontrado\"\n}"
+            },
+            {
+              "name": "400 Bad Request - Datos inválidos",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/products/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "1"
+                  ]
+                },
+                "description": "**Actualiza todos los datos** de un producto existente (reemplazo completo).\n\n**Parámetros de ruta:**\n- `id` (integer, obligatorio): producto a modificar (`{{product_id}}`).\n\n**Body (JSON), los tres campos son obligatorios:**\n- `name` (string), `price` (number > 0), `availability` (boolean)\n\n**Devuelve:**\n- `200 OK` → `{ \"data\": {producto ya actualizado} }`\n- `400 Bad Request` → id o datos inválidos (`{ \"errors\": [...] }`).\n- `404 Not Found` → no existe un producto con ese `id`.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"X\",\n  \"price\": -5\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"errors\": [\n    {\n      \"type\": \"field\",\n      \"value\": -5,\n      \"msg\": \"El precio debe ser mayor a 0\",\n      \"path\": \"price\",\n      \"location\": \"body\"\n    },\n    {\n      \"type\": \"field\",\n      \"msg\": \"availability debe ser true o false\",\n      \"path\": \"availability\",\n      \"location\": \"body\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "PatchAvailabilityProduct",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/products/{{product_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{product_id}}"
+              ]
+            },
+            "description": "**Cambia únicamente la disponibilidad** (`availability`) de un producto; el resto de sus datos no se modifica.\n\n**Parámetros de ruta:**\n- `id` (integer, obligatorio): producto a modificar (`{{product_id}}`).\n\n**Body (JSON):**\n- `availability` (boolean, obligatorio)\n\n**Devuelve:**\n- `200 OK` → `{ \"data\": {producto completo con la disponibilidad nueva} }`\n- `400 Bad Request` → id inválido o `availability` ausente / no booleano.\n- `404 Not Found` → no existe un producto con ese `id`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"availability\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Disponibilidad actualizada",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/products/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "1"
+                  ]
+                },
+                "description": "**Cambia únicamente la disponibilidad** (`availability`) de un producto; el resto de sus datos no se modifica.\n\n**Parámetros de ruta:**\n- `id` (integer, obligatorio): producto a modificar (`{{product_id}}`).\n\n**Body (JSON):**\n- `availability` (boolean, obligatorio)\n\n**Devuelve:**\n- `200 OK` → `{ \"data\": {producto completo con la disponibilidad nueva} }`\n- `400 Bad Request` → id inválido o `availability` ausente / no booleano.\n- `404 Not Found` → no existe un producto con ese `id`.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"availability\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"price\": 4299.5,\n    \"id\": 1,\n    \"name\": \"Monitor 27 pulgadas 4K\",\n    \"availability\": false,\n    \"createdAt\": \"2026-12-03T08:47:15.799Z\",\n    \"updatedAt\": \"2026-12-03T08:47:15.891Z\"\n  }\n}"
+            },
+            {
+              "name": "404 Not Found - Producto inexistente",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/products/999",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "999"
+                  ]
+                },
+                "description": "**Cambia únicamente la disponibilidad** (`availability`) de un producto; el resto de sus datos no se modifica.\n\n**Parámetros de ruta:**\n- `id` (integer, obligatorio): producto a modificar (`{{product_id}}`).\n\n**Body (JSON):**\n- `availability` (boolean, obligatorio)\n\n**Devuelve:**\n- `200 OK` → `{ \"data\": {producto completo con la disponibilidad nueva} }`\n- `400 Bad Request` → id inválido o `availability` ausente / no booleano.\n- `404 Not Found` → no existe un producto con ese `id`.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"availability\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Producto no encontrado\"\n}"
+            },
+            {
+              "name": "400 Bad Request - Valor inválido",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/products/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "1"
+                  ]
+                },
+                "description": "**Cambia únicamente la disponibilidad** (`availability`) de un producto; el resto de sus datos no se modifica.\n\n**Parámetros de ruta:**\n- `id` (integer, obligatorio): producto a modificar (`{{product_id}}`).\n\n**Body (JSON):**\n- `availability` (boolean, obligatorio)\n\n**Devuelve:**\n- `200 OK` → `{ \"data\": {producto completo con la disponibilidad nueva} }`\n- `400 Bad Request` → id inválido o `availability` ausente / no booleano.\n- `404 Not Found` → no existe un producto con ese `id`.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"availability\": \"quizas\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"errors\": [\n    {\n      \"type\": \"field\",\n      \"value\": \"quizas\",\n      \"msg\": \"availability debe ser true o false\",\n      \"path\": \"availability\",\n      \"location\": \"body\"\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:4000",
+      "type": "string"
+    },
+    {
+      "key": "product_id",
+      "value": "1",
+      "type": "string"
+    }
+  ]
+}

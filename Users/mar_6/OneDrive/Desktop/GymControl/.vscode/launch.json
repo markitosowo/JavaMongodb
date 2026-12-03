@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-GymcontrolApplication<gymcontrol>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "itses.edu.marg.gymcontrol.GymcontrolApplication",
+            "projectName": "gymcontrol",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
