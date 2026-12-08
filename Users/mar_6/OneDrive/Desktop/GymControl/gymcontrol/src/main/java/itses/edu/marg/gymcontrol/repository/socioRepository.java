@@ -30,4 +30,15 @@ public interface socioRepository extends MongoRepository<Socio, ObjectId> {
 
     // Comprobar si ya existe un socio registrado con determinado correo.
     boolean existsByCorreo(String correo);
+
+    //Consultar todos los socios asign<dos a un entrenador
+    List<Socio> findByEntrenadorId(ObjectId entrenadorId);
+
+    //Consultar socios que no tienen entrenador
+    List<Socio> findByEntrenadorIdIsNull();
+
+
+
 }
+
+

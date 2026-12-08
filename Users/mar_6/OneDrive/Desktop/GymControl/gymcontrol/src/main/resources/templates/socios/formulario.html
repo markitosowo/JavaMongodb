@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Formulario de socio | GymControl</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            color: #263238;
+        }
+
+        .navbar {
+            background: #172554;
+            color: white;
+            padding: 20px 5%;
+        }
+
+        .navbar h1 {
+            font-size: 25px;
+        }
+
+        .navbar span {
+            color: #93c5fd;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 750px;
+            margin: 40px auto;
+        }
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .error {
+            display: block;
+            color: #dc2626;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .general-error {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .form-card {
+                padding: 20px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .form-actions .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h1>Gym<span>Control</span></h1>
+    </nav>
+
+    <main class="container">
+
+        <section class="form-card">
+
+            <h2 th:text="${socio.id == null}
+                ? 'Registrar nuevo socio'
+                : 'Editar información del socio'">
+                Registrar nuevo socio
+            </h2>
+
+            <p class="subtitle">
+                Completa los datos solicitados para continuar.
+            </p>
+
+            <form
+                th:object="${socio}"
+                th:action="${socio.id == null}
+                    ? @{/socios/guardar}
+                    : @{/socios/actualizar/{id}(id=${socio.id})}"
+                method="post">
+
+                <!-- Nombre -->
+                <div class="form-group">
+
+                    <label for="nombre">Nombre</label>
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        th:field="*{nombre}"
+                        placeholder="Ingresa el nombre"
+                        required>
+
+                    <span
+                        class="error"
+                        th:if="${#fields.hasErrors('nombre')}"
+                        th:errors="*{nombre}">
+                    </span>
+
+                </div>
+
+                <!-- Apellido -->
+                <div class="form-group">
+
+                    <label for="apellido">Apellido</label>
+
+                    <input
+                        type="text"
+                        id="apellido"
+                        th:field="*{apellido}"
+                        placeholder="Ingresa el apellido"
+                        required>
+
+                    <span
+                        class="error"
+                        th:if="${#fields.hasErrors('apellido')}"
+                        th:errors="*{apellido}">
+                    </span>
+
+                </div>
+
+                <!-- Correo -->
+                <div class="form-group">
+
+                    <label for="correo">Correo electrónico</label>
+
+                    <input
+                        type="email"
+                        id="correo"
+                        th:field="*{correo}"
+                        placeholder="ejemplo@correo.com"
+                        required>
+
+                    <span
+                        class="error"
+                        th:if="${#fields.hasErrors('correo')}"
+                        th:errors="*{correo}">
+                    </span>
+
+                </div>
+
+                <!-- Teléfono -->
+                <div class="form-group">
+
+                    <label for="telefono">Teléfono</label>
+
+                    <input
+                        type="tel"
+                        id="telefono"
+                        th:field="*{telefono}"
+                        placeholder="Ingresa 10 dígitos"
+                        maxlength="10"
+                        pattern="[0-9]{10}"
+                        required>
+
+                    <span
+                        class="error"
+                        th:if="${#fields.hasErrors('telefono')}"
+                        th:errors="*{telefono}">
+                    </span>
+
+                </div>
+
+                <!-- Error general -->
+                <div
+                    th:if="${#fields.hasGlobalErrors()}"
+                    class="general-error">
+
+                    <p
+                        th:each="error : ${#fields.globalErrors()}"
+                        th:text="${error}">
+                    </p>
+
+                </div>
+
+                <!-- Botones -->
+                <div class="form-actions">
+
+                    <a th:href="@{/socios}" class="btn btn-secondary">
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        Guardar socio
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

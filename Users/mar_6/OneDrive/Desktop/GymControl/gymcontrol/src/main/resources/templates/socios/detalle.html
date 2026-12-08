@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detalle del socio | GymControl</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            color: #263238;
+        }
+
+        .navbar {
+            background: #172554;
+            color: white;
+            padding: 20px 5%;
+        }
+
+        .navbar h1 {
+            font-size: 25px;
+        }
+
+        .navbar span {
+            color: #93c5fd;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 850px;
+            margin: 40px auto;
+        }
+
+        .detail-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .header h2 {
+            font-size: 25px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-top: 7px;
+        }
+
+        .section-title {
+            font-size: 17px;
+            color: #1e3a8a;
+            margin: 25px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .detail-item {
+            padding: 14px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .detail-item label {
+            display: block;
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .detail-item p {
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .inactive {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .membership-status {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .no-membership {
+            color: #64748b;
+            font-style: italic;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        @media (max-width: 600px) {
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h1>Gym<span>Control</span></h1>
+    </nav>
+
+    <main class="container">
+
+        <section class="detail-card">
+
+            <!-- Encabezado -->
+            <div class="header">
+                <div>
+                    <h2>Detalle del socio</h2>
+                    <p class="subtitle">
+                        Información general del socio registrado.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Información personal -->
+            <h3 class="section-title">Información personal</h3>
+
+            <div class="detail-grid">
+
+                <div class="detail-item">
+                    <label>Nombre completo</label>
+                    <p th:text="${socio.nombre + ' ' + socio.apellido}">
+                        Nombre del socio
+                    </p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Correo electrónico</label>
+                    <p th:text="${socio.correo}">
+                        correo@ejemplo.com
+                    </p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Teléfono</label>
+                    <p th:text="${socio.telefono}">
+                        0000000000
+                    </p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Fecha de registro</label>
+                    <p th:text="${socio.fechaRegistro != null
+                        ? socio.fechaRegistro
+                        : 'No disponible'}">
+                        Fecha de registro
+                    </p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Estado del socio</label>
+
+                    <p>
+                        <span
+                            th:if="${socio.estado != null and socio.estado.name() == 'ACTIVO'}"
+                            class="status active">
+                            Activo
+                        </span>
+
+                        <span
+                            th:if="${socio.estado != null and socio.estado.name() == 'INACTIVO'}"
+                            class="status inactive">
+                            Inactivo
+                        </span>
+
+                        <span th:if="${socio.estado == null}">
+                            No definido
+                        </span>
+                    </p>
+                </div>
+
+                <div class="detail-item">
+                    <label>ID del socio</label>
+                    <p th:text="${socio.id}">
+                        Identificador
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Membresía -->
+            <h3 class="section-title">Membresía actual</h3>
+
+            <div th:if="${socio.membresiaActual != null}"
+                 class="detail-grid">
+
+                <div class="detail-item">
+                    <label>Nombre del plan</label>
+                    <p th:text="${socio.membresiaActual.nombrePlan}">
+                        Plan
+                    </p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Estado de la membresía</label>
+                    <p>
+                        <span
+                            class="status membership-status"
+                            th:if="${socio.membresiaActual.estado != null}"
+                            th:text="${socio.membresiaActual.estado}">
+                            Estado
+                        </span>
+
+                        <span th:if="${socio.membresiaActual.estado == null}">
+                            No definido
+                        </span>
+                    </p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Fecha de inicio</label>
+                    <p th:text="${socio.membresiaActual.fechaInicio != null
+                        ? socio.membresiaActual.fechaInicio
+                        : 'No disponible'}">
+                        Fecha de inicio
+                    </p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Fecha de vencimiento</label>
+                    <p th:text="${socio.membresiaActual.fechaFin != null
+                        ? socio.membresiaActual.fechaFin
+                        : 'No disponible'}">
+                        Fecha de vencimiento
+                    </p>
+                </div>
+
+            </div>
+
+            <p
+                th:if="${socio.membresiaActual == null}"
+                class="no-membership">
+                Este socio todavía no tiene una membresía asignada.
+            </p>
+
+            <!-- Entrenador -->
+            <h3 class="section-title">Entrenador asignado</h3>
+
+            <div class="detail-item">
+                <label>Identificador del entrenador</label>
+
+                <p th:text="${socio.entrenadorId != null
+                    ? socio.entrenadorId
+                    : 'Sin entrenador asignado'}">
+                    Entrenador
+                </p>
+            </div>
+
+            <!-- Acciones -->
+            <div class="actions">
+
+                <a th:href="@{/socios}"
+                   class="btn btn-secondary">
+                    Volver a la lista
+                </a>
+
+                <a
+                    th:href="@{/socios/editar/{id}(id=${socio.id})}"
+                    class="btn btn-primary">
+                    Editar socio
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
