@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Formulario de socio | GymControl</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
 
     <style>
         * {
@@ -146,13 +147,13 @@
 
 <body>
 
-    <nav class="navbar">
-        <h1>Gym<span>Control</span></h1>
-    </nav>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
 
     <main class="container">
 
         <section class="form-card">
+
+            <div th:if="${error}" class="alert error" th:text="${error}"></div>
 
             <h2 th:text="${socio.id == null}
                 ? 'Registrar nuevo socio'

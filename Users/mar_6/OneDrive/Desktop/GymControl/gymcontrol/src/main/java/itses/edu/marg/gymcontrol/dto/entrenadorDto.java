@@ -3,7 +3,6 @@ package itses.edu.marg.gymcontrol.dto;
 import java.time.LocalDate;
 
 import org.bson.types.ObjectId;
-import org.springframework.data.annotation.Id;
 
 import itses.edu.marg.gymcontrol.model.enums.EstadoEntrenador;
 import jakarta.validation.constraints.Email;
@@ -19,7 +18,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class entrenadorDto {
 
-    @Id
     private ObjectId id;
 
     @NotBlank(message = "El nombre es obligatorio")

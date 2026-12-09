@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#14213d">
+    <title>Inicio | GymControl</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="page-shell">
+    <section class="page-heading">
+        <div>
+            <p>ADMINISTRACIÓN DEL GIMNASIO</p>
+            <h1>Bienvenido a GymControl</h1>
+            <p>Accede rápidamente a los módulos para administrar tu gimnasio.</p>
+        </div>
+    </section>
+    <section class="module-grid" aria-label="Módulos disponibles">
+        <a class="module-card" th:href="@{/socios}">
+            <span class="module-icon" aria-hidden="true">S</span>
+            <h2>Socios</h2>
+            <p>Consulta, registra y administra las membresías y datos de tus socios.</p>
+            <span class="card-link">Abrir módulo <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="module-card" th:href="@{/entrenadores}">
+            <span class="module-icon" aria-hidden="true">E</span>
+            <h2>Entrenadores</h2>
+            <p>Administra entrenadores y gestiona la asignación de socios.</p>
+            <span class="card-link">Abrir módulo <span aria-hidden="true">→</span></span>
+        </a>
+    </section>
+</main>
+</body>
+</html>

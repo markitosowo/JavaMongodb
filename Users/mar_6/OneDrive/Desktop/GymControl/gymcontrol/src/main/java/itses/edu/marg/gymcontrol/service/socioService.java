@@ -123,6 +123,18 @@ public class socioService {
         return toDto(socioRepository.save(socio));
     }
 
+    public socioDto reactivarSocio(String id) {
+        if (!ObjectId.isValid(id)) {
+            throw new IllegalArgumentException("El ID del socio no es válido");
+        }
+
+        Socio socio = socioRepository.findById(new ObjectId(id))
+                .orElseThrow(() -> new IllegalArgumentException("No se encontró el socio"));
+
+        socio.setEstado(EstadoSocio.ACTIVO);
+        return toDto(socioRepository.save(socio));
+    }
+
     // Comprobar si un correo ya está registrado.
     public boolean existeCorreo(String correo) {
         return socioRepository.existsByCorreo(correo);

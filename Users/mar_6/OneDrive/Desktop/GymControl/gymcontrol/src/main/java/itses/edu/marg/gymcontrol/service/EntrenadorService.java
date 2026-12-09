@@ -40,10 +40,6 @@ public class EntrenadorService {
             );
         }
 
-        entrenador.setId(null);
-        entrenador.setFechaRegistro(LocalDate.now());
-        entrenador.setEstado(EstadoEntrenador.ACTIVO);
-
         Entrenador modelo = toModel(entrenador);
         modelo.setId(null);
         modelo.setFechaRegistro(LocalDate.now());
@@ -133,6 +129,12 @@ public class EntrenadorService {
         return toDto(entrenadorRepository.save(entrenador));
     }
 
+    public entrenadorDto reactivarEntrenador(String id) {
+        Entrenador entrenador = buscarModeloPorId(id);
+        entrenador.setEstado(EstadoEntrenador.ACTIVO);
+        return toDto(entrenadorRepository.save(entrenador));
+    }
+
     // Consultar socios asignados a un entrenador
     public List<socioDto> consultarSociosAsignados(String idEntrenador) {
 
@@ -205,4 +207,55 @@ public class EntrenadorService {
         }
         return dtos;
     }
+    public socioDto asignarSocio(String idSocio, String idEntrenador) {
+        Socio socio = buscarSocioPorId(idSocio);
+        Entrenador entrenador = buscarModeloPorId(idEntrenador);
+
+        if (entrenador.getEstado() != EstadoEntrenador.ACTIVO) {
+            throw new IllegalArgumentException(
+                "No se puede asignar un socio a un entrenador inactivo"
+            );
+        }
+        if (socio.getEntrenadorId() != null) {
+            throw new IllegalArgumentException(
+                "El socio ya está asignado a un entrenador"
+            );
+        }
+
+        socio.setEntrenadorId(entrenador.getId());
+        return toSocioDto(socioRepository.save(socio));
+    }
+
+    public socioDto quitarAsignacion(String idSocio) {
+        Socio socio = buscarSocioPorId(idSocio);
+        socio.setEntrenadorId(null);
+        return toSocioDto(socioRepository.save(socio));
+    }
+
+    public List<socioDto> listarSociosDisponibles() {
+        return socioToDtoList(socioRepository.findByEntrenadorIdIsNull());
+    }
+
+    private Socio buscarSocioPorId(String id) {
+        if (!ObjectId.isValid(id)) {
+            throw new IllegalArgumentException("El ID del socio no es válido");
+        }
+        return socioRepository.findById(new ObjectId(id))
+            .orElseThrow(() -> new IllegalArgumentException("No se encontró el socio"));
+    }
+
+    private socioDto toSocioDto(Socio socio) {
+        socioDto dto = new socioDto();
+        dto.setId(socio.getId());
+        dto.setNombre(socio.getNombre());
+        dto.setApellido(socio.getApellido());
+        dto.setCorreo(socio.getCorreo());
+        dto.setTelefono(socio.getTelefono());
+        dto.setFechaRegistro(socio.getFechaRegistro());
+        dto.setEstado(socio.getEstado());
+        dto.setEntrenadorId(socio.getEntrenadorId());
+        dto.setMembresiaActual(socio.getMembresiaActual());
+        return dto;
+    }
+
 }

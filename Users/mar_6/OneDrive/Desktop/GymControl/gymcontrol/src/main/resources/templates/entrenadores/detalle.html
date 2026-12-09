@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalle de entrenador | GymControl</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="page-shell">
+    <div class="page-heading">
+        <div>
+            <h1>Detalle del entrenador</h1>
+            <p>Perfil, estado y socios asignados.</p>
+        </div>
+        <a class="btn btn-secondary" th:href="@{/entrenadores}">Volver</a>
+    </div>
+    <section class="surface">
+        <h2 th:text="${entrenadorDto.nombre + ' ' + entrenadorDto.apellido}"></h2>
+        <p th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}"></p>
+        <p th:if="${error}" class="alert alert-error" th:text="${error}"></p>
+        <dl class="detail-list">
+            <dt>Correo</dt><dd th:text="${entrenadorDto.correo}"></dd>
+            <dt>Teléfono</dt><dd th:text="${entrenadorDto.telefono}"></dd>
+            <dt>Especialidad</dt><dd th:text="${entrenadorDto.especialidad}"></dd>
+            <dt>Estado</dt><dd th:text="${entrenadorDto.estado}"></dd>
+            <dt>Registro</dt><dd th:text="${entrenadorDto.fechaRegistro ?: 'No disponible'}"></dd>
+        </dl>
+        <div class="form-actions">
+            <a class="btn btn-secondary" th:href="@{/entrenadores/{id}/socios(id=${entrenadorDto.id})}">Administrar socios</a>
+            <a class="btn" th:href="@{/entrenadores/editar/{id}(id=${entrenadorDto.id})}">Editar</a>
+            <form th:if="${entrenadorDto.estado != null and entrenadorDto.estado.name() == 'ACTIVO'}"
+                  th:action="@{/entrenadores/dar-de-baja/{id}(id=${entrenadorDto.id})}" method="post">
+                <button class="btn-danger" type="submit">Dar de baja</button>
+            </form>
+            <form th:if="${entrenadorDto.estado != null and entrenadorDto.estado.name() == 'INACTIVO'}"
+                  th:action="@{/entrenadores/reactivar/{id}(id=${entrenadorDto.id})}" method="post">
+                <button type="submit">Reactivar</button>
+            </form>
+        </div>
+    </section>
+    <section class="surface" style="margin-top: 20px">
+        <h2>Socios asignados</h2>
+        <ul>
+            <li th:each="socio : ${socios}" th:text="${socio.nombre + ' ' + socio.apellido}"></li>
+            <li th:if="${#lists.isEmpty(socios)}">No hay socios asignados.</li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

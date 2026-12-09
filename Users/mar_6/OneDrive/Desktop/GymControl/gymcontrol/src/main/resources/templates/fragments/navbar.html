@@ -1,0 +1,15 @@
+<header class="site-header" th:fragment="navbar">
+    <div class="nav-container">
+        <a class="brand" th:href="@{/}" aria-label="GymControl, inicio">
+            Gym<span>Control</span>
+        </a>
+        <details class="nav-menu" open>
+            <summary aria-label="Abrir o cerrar navegación">Navegación</summary>
+            <nav class="nav-links" aria-label="Navegación principal">
+                <a th:href="@{/}">Inicio</a>
+                <a th:href="@{/socios}">Socios</a>
+                <a th:href="@{/entrenadores}">Entrenadores</a>
+            </nav>
+        </details>
+    </div>
+</header>

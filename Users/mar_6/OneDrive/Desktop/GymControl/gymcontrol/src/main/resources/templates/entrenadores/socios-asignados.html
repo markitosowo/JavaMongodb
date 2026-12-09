@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Socios asignados</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="page-shell">
+    <div class="page-heading">
+        <div>
+            <h1>Socios del entrenador</h1>
+            <p th:text="${entrenadorDto.nombre + ' ' + entrenadorDto.apellido}"></p>
+        </div>
+        <a class="btn btn-secondary" th:href="@{/entrenadores/{id}(id=${entrenadorDto.id})}">
+            Volver al detalle
+        </a>
+    </div>
+    <p th:if="${error}" class="alert alert-error" th:text="${error}"></p>
+    <section class="surface">
+        <h2>Socios asignados</h2>
+        <div class="table-scroll">
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Teléfono</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="socio : ${sociosAsignados}">
+                    <td th:text="${socio.nombre + ' ' + socio.apellido}">
+                        Nombre del socio
+                    </td>
+
+                    <td th:text="${socio.correo}">
+                        correo@ejemplo.com
+                    </td>
+
+                    <td th:text="${socio.telefono}">
+                        0000000000
+                    </td>
+
+                    <td>
+                        <form th:action="@{/entrenadores/{id}/quitar-socio(id=${entrenadorDto.id})}"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="socioId"
+                                   th:value="${socio.id}">
+
+                            <button type="submit">
+                                Quitar asignación
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+    </section>
+    <section class="surface" style="margin-top: 20px">
+        <h2>Asignar un socio</h2>
+
+        <p th:if="${#lists.isEmpty(sociosDisponibles)}">
+            No hay socios disponibles para asignar.
+        </p>
+
+        <form th:unless="${#lists.isEmpty(sociosDisponibles)}"
+              th:action="@{/entrenadores/{id}/asignar-socio(id=${entrenadorDto.id})}"
+              method="post">
+
+            <label for="socioId">Selecciona un socio:</label>
+
+            <select id="socioId" name="socioId" required>
+                <option value="">Selecciona un socio</option>
+
+                <option th:each="socio : ${sociosDisponibles}"
+                        th:value="${socio.id}"
+                        th:text="${socio.nombre + ' ' + socio.apellido}">
+                </option>
+            </select>
+
+            <button type="submit">
+                Asignar socio
+            </button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrenadores - GymControl</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="page-shell">
+    <div class="page-heading">
+        <div>
+            <h1>Administración de entrenadores</h1>
+            <p>Consulta entrenadores y administra sus asignaciones.</p>
+        </div>
+        <a class="btn" th:href="@{/entrenadores/nuevo}">Registrar entrenador</a>
+    </div>
+    <p th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}"></p>
+    <p th:if="${error}" class="alert alert-error" th:text="${error}"></p>
+    <section class="surface table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th>Especialidad</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="entrenador : ${entrenadores}">
+                <td th:text="${entrenador.nombre + ' ' + entrenador.apellido}">
+                    Nombre
+                </td>
+
+                <td th:text="${entrenador.correo}">correo</td>
+
+                <td th:text="${entrenador.telefono}">teléfono</td>
+
+                <td th:text="${entrenador.especialidad}">
+                    Especialidad
+                </td>
+
+                <td th:text="${entrenador.estado}">
+                    Estado
+                </td>
+
+                <td>
+                    <a th:href="@{/entrenadores/{id}(id=${entrenador.id})}">
+                        Ver detalle
+                    </a>
+
+                    |
+
+                    <a th:href="@{/entrenadores/editar/{id}(id=${entrenador.id})}">
+                        Editar
+                    </a>
+                    |
+                    <a th:href="@{/entrenadores/{id}/socios(id=${entrenador.id})}">
+                        Socios
+                    </a>
+                    <form th:if="${entrenador.estado != null and entrenador.estado.name() == 'ACTIVO'}"
+                          th:action="@{/entrenadores/dar-de-baja/{id}(id=${entrenador.id})}"
+                          method="post" style="display:inline">
+                        <button class="btn-danger" type="submit">Dar de baja</button>
+                    </form>
+                    <form th:if="${entrenador.estado != null and entrenador.estado.name() == 'INACTIVO'}"
+                          th:action="@{/entrenadores/reactivar/{id}(id=${entrenador.id})}"
+                          method="post" style="display:inline">
+                        <button type="submit">Reactivar</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(entrenadores)}">
+                <td colspan="6">No hay entrenadores registrados.</td>
+            </tr>
+        </tbody>
+    </table>
+    </section>
+</main>
+</body>
+</html>

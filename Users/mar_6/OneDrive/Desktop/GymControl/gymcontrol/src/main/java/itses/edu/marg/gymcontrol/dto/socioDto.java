@@ -4,7 +4,6 @@ package itses.edu.marg.gymcontrol.dto;
 import java.time.LocalDate;
 
 import org.bson.types.ObjectId;
-import org.springframework.data.annotation.Id;
 
 import itses.edu.marg.gymcontrol.model.MembresiaActual;
 import itses.edu.marg.gymcontrol.model.enums.EstadoSocio;
@@ -23,7 +22,6 @@ import lombok.NoArgsConstructor;
 public class socioDto{
 
     // Identificador único del socio en MongoDB.
-    @Id
     private ObjectId id;
 
 

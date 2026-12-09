@@ -32,7 +32,7 @@ public class socioController {
 
         model.addAttribute("socios", socioService.listarSocios());
 
-        return "lista";
+        return "socios/lista";
     }
 
     // 2. Mostrar formulario para registrar un socio.
@@ -181,6 +181,22 @@ public class socioController {
             );
         }
 
+        return "redirect:/socios";
+    }
+
+    @PostMapping("/reactivar/{id}")
+    public String reactivarSocio(
+            @PathVariable String id,
+            RedirectAttributes redirectAttributes) {
+        try {
+            socioService.reactivarSocio(id);
+            redirectAttributes.addFlashAttribute(
+                    "mensaje",
+                    "Socio reactivado correctamente"
+            );
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        }
         return "redirect:/socios";
     }
 

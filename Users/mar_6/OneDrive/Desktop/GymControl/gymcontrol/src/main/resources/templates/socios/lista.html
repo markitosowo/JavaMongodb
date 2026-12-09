@@ -6,6 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Socios | GymControl</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
 
     <style>
         * {
@@ -211,9 +212,7 @@
 
 <body>
 
-    <nav class="navbar">
-        <h1>Gym<span>Control</span></h1>
-    </nav>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
 
     <main class="container">
 
@@ -338,14 +337,18 @@
                                 </a>
 
                                 <form
+                                    th:if="${socio.estado != null and socio.estado.name() == 'ACTIVO'}"
                                     th:action="@{/socios/eliminar/{id}(id=${socio.id})}"
                                     method="post"
                                     onsubmit="return confirm('¿Deseas dar de baja a este socio?');">
+                                    <button type="submit" class="btn btn-delete">Dar de baja</button>
+                                </form>
 
-                                    <button type="submit" class="btn btn-delete">
-                                        Dar de baja
-                                    </button>
-
+                                <form
+                                    th:if="${socio.estado != null and socio.estado.name() == 'INACTIVO'}"
+                                    th:action="@{/socios/reactivar/{id}(id=${socio.id})}"
+                                    method="post">
+                                    <button type="submit" class="btn btn-primary">Reactivar</button>
                                 </form>
 
                             </div>
