@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Reportes')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <header th:replace="~{fragments/layout :: header('Reportes y estadísticas', 'Resumen general del gimnasio')}"></header>
+
+    <!-- Tarjetas con totales -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="card card-body text-center shadow-sm">
+                <small class="text-muted">Socios registrados</small>
+                <h3 class="mb-0" th:text="${totalSocios}">0</h3>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card card-body text-center shadow-sm">
+                <small class="text-muted">Socios activos</small>
+                <h3 class="mb-0 text-success" th:text="${activos}">0</h3>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card card-body text-center shadow-sm">
+                <small class="text-muted">Socios inactivos</small>
+                <h3 class="mb-0 text-secondary" th:text="${inactivos}">0</h3>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card card-body text-center shadow-sm">
+                <small class="text-muted">Ingresos totales</small>
+                <h3 class="mb-0 text-primary" th:text="${'$' + #numbers.formatDecimal(ingresosTotales, 1, 'COMMA', 2, 'POINT')}">$0</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <!-- [REQUISITO - Agregaciones] AGGREGATION PIPELINE 1 -->
+        <div class="col-lg-6">
+            <div class="card card-body shadow-sm h-100">
+                <h5>Ingresos por mes</h5>
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>Mes</th><th>Pagos</th><th>Total</th></tr></thead>
+                    <tbody>
+                        <tr th:each="r : ${porMes}">
+                            <td th:text="${r.id}"></td>
+                            <td th:text="${r.cantidad}"></td>
+                            <td th:text="${'$' + #numbers.formatDecimal(r.total, 1, 'COMMA', 2, 'POINT')}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- [REQUISITO - Agregaciones] AGGREGATION PIPELINE 2 -->
+        <div class="col-lg-6">
+            <div class="card card-body shadow-sm h-100">
+                <h5>Ingresos por método de pago</h5>
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>Método</th><th>Pagos</th><th>Total</th></tr></thead>
+                    <tbody>
+                        <tr th:each="r : ${porMetodo}">
+                            <td th:text="${r.id}"></td>
+                            <td th:text="${r.cantidad}"></td>
+                            <td th:text="${'$' + #numbers.formatDecimal(r.total, 1, 'COMMA', 2, 'POINT')}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- @Query sobre documento embebido -->
+        <div class="col-12">
+            <div class="card card-body shadow-sm">
+                <h5>Membresías vencidas (<span th:text="${#lists.size(vencidas)}">0</span>)</h5>
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>Socio</th><th>Plan</th><th>Venció</th></tr></thead>
+                    <tbody>
+                        <tr th:each="s : ${vencidas}">
+                            <td><a th:href="@{/socios/detalle/{id}(id=${s.id})}" th:text="${s.nombre + ' ' + s.apellido}"></a></td>
+                            <td th:text="${s.membresia.nombrePlan}"></td>
+                            <td th:text="${s.membresia.fechaFin}"></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(vencidas)}"><td colspan="3" class="text-muted text-center">Ninguna.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

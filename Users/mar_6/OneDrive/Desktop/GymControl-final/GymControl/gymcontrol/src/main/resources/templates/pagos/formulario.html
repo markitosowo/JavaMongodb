@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Pago')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container" style="max-width: 600px;">
+    <h2 class="mb-3" th:text="${#strings.isEmpty(pago.id)} ? 'Registrar pago' : 'Editar pago'">Pago</h2>
+
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+
+    <form th:action="@{/pagos/guardar}" th:object="${pago}" method="post" class="card card-body shadow-sm">
+        <input type="hidden" th:field="*{id}">
+
+        <div class="mb-3">
+            <label class="form-label">Socio</label>
+            <select th:field="*{socioId}" class="form-select" th:errorclass="is-invalid">
+                <option value="">Selecciona un socio</option>
+                <option th:each="s : ${socios}" th:value="${s.id}" th:text="${s.nombre + ' ' + s.apellido}"></option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{socioId}"></div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Monto ($)</label>
+                <input type="number" step="0.01" th:field="*{monto}" class="form-control" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{monto}"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Fecha</label>
+                <input type="date" th:field="*{fecha}" class="form-control" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{fecha}"></div>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Método de pago</label>
+            <select th:field="*{metodo}" class="form-select" th:errorclass="is-invalid">
+                <option value="">Selecciona un método</option>
+                <option th:each="m : ${metodos}" th:value="${m}" th:text="${m}"></option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{metodo}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Concepto</label>
+            <input type="text" th:field="*{concepto}" class="form-control" placeholder="Ej. Mensualidad diciembre">
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a th:href="@{/pagos}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

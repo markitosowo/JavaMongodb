@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Socios')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <div class="d-flex justify-content-between align-items-start">
+        <header th:replace="~{fragments/layout :: header('Socios', 'Administra a los socios del gimnasio')}"></header>
+        <a th:href="@{/socios/nuevo}" class="btn btn-primary">+ Nuevo socio</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+
+    <!-- BUSCADOR + FILTRO (usa @Query buscarPorNombre y buscarPorEstado) -->
+    <form th:action="@{/socios}" method="get" class="row g-2 mb-3">
+        <div class="col-md-6">
+            <input type="text" name="texto" th:value="${texto}" class="form-control"
+                   placeholder="Buscar por nombre o apellido...">
+        </div>
+        <div class="col-md-3">
+            <select name="estado" class="form-select">
+                <option value="">Todos los estados</option>
+                <option th:each="e : ${estados}" th:value="${e}" th:text="${e}"
+                        th:selected="${e == estadoSel}"></option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-dark w-100">Buscar</button>
+            <a th:href="@{/socios}" class="btn btn-outline-secondary w-100">Limpiar</a>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle bg-white">
+            <thead class="table-light">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Teléfono</th>
+                    <th>Membresía</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="s : ${socios}">
+                    <td th:text="${s.nombre + ' ' + s.apellido}">Nombre</td>
+                    <td th:text="${s.correo}">correo</td>
+                    <td th:text="${s.telefono}">teléfono</td>
+                    <td>
+                        <span th:if="${s.membresia == null}" class="text-muted">Sin membresía</span>
+                        <span th:if="${s.membresia != null}">
+                            <span th:text="${s.membresia.nombrePlan}">Plan</span>
+                            <span class="badge"
+                                  th:classappend="${s.membresia.activa} ? 'bg-success' : 'bg-danger'"
+                                  th:text="${s.membresia.activa} ? 'Activa' : 'Vencida'"></span>
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${s.estado?.name() == 'ACTIVO'} ? 'bg-success' : 'bg-secondary'"
+                              th:text="${s.estado}">ACTIVO</span>
+                    </td>
+                    <td class="text-nowrap">
+                        <a th:href="@{/socios/detalle/{id}(id=${s.id})}" class="btn btn-sm btn-outline-info">Ver</a>
+                        <a th:href="@{/socios/editar/{id}(id=${s.id})}" class="btn btn-sm btn-outline-warning">Editar</a>
+                        <form th:action="@{/socios/eliminar/{id}(id=${s.id})}" method="post" class="d-inline"
+                              onsubmit="return confirm('¿Eliminar este socio?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(socios)}">
+                    <td colspan="6" class="text-center text-muted">No se encontraron socios.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

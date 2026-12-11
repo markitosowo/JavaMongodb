@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Entrenador')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container" style="max-width: 700px;">
+    <h2 class="mb-3" th:text="${#strings.isEmpty(entrenador.id)} ? 'Nuevo entrenador' : 'Editar entrenador'">Entrenador</h2>
+
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+
+    <form th:action="@{/entrenadores/guardar}" th:object="${entrenador}" method="post" class="card card-body shadow-sm">
+        <input type="hidden" th:field="*{id}">
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Nombre</label>
+                <input type="text" th:field="*{nombre}" class="form-control" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{nombre}"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Apellido</label>
+                <input type="text" th:field="*{apellido}" class="form-control" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{apellido}"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Correo</label>
+                <input type="email" th:field="*{correo}" class="form-control" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{correo}"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Teléfono</label>
+                <input type="tel" th:field="*{telefono}" maxlength="10" class="form-control" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{telefono}"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Especialidad</label>
+                <input type="text" th:field="*{especialidad}" class="form-control" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{especialidad}"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Estado</label>
+                <select th:field="*{estado}" class="form-select">
+                    <option th:each="e : ${estados}" th:value="${e}" th:text="${e}"></option>
+                </select>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a th:href="@{/entrenadores}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

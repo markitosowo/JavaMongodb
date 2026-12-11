@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Planes')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <div class="d-flex justify-content-between align-items-start">
+        <header th:replace="~{fragments/layout :: header('Planes de membresía', 'Precios y duración de los planes')}"></header>
+        <a th:href="@{/planes/nuevo}" class="btn btn-primary">+ Nuevo plan</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle bg-white">
+            <thead class="table-light">
+                <tr><th>Nombre</th><th>Precio</th><th>Duración</th><th>Descripción</th><th>Acciones</th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="p : ${planes}">
+                    <td th:text="${p.nombre}"></td>
+                    <td th:text="${'$' + p.precio}"></td>
+                    <td th:text="${p.duracionDias + ' días'}"></td>
+                    <td th:text="${p.descripcion}"></td>
+                    <td class="text-nowrap">
+                        <a th:href="@{/planes/editar/{id}(id=${p.id})}" class="btn btn-sm btn-outline-warning">Editar</a>
+                        <form th:action="@{/planes/eliminar/{id}(id=${p.id})}" method="post" class="d-inline"
+                              onsubmit="return confirm('¿Eliminar este plan?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(planes)}">
+                    <td colspan="5" class="text-center text-muted">No hay planes registrados.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

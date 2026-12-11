@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Inicio')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <header th:replace="~{fragments/layout :: header('Bienvenido a GymControl', 'Sistema web de administración y control de gimnasios')}"></header>
+
+    <div class="row g-3">
+        <div class="col-sm-6 col-lg-4">
+            <a th:href="@{/socios}" class="card card-body h-100 text-decoration-none shadow-sm">
+                <h5>Socios</h5><p class="text-muted mb-0">Registro, membresías y entrenador asignado</p>
+            </a>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+            <a th:href="@{/entrenadores}" class="card card-body h-100 text-decoration-none shadow-sm">
+                <h5>Entrenadores</h5><p class="text-muted mb-0">Especialidades y socios asignados</p>
+            </a>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+            <a th:href="@{/planes}" class="card card-body h-100 text-decoration-none shadow-sm">
+                <h5>Planes</h5><p class="text-muted mb-0">Precios y duración de membresías</p>
+            </a>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+            <a th:href="@{/pagos}" class="card card-body h-100 text-decoration-none shadow-sm">
+                <h5>Pagos</h5><p class="text-muted mb-0">Historial y métodos de pago</p>
+            </a>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+            <a th:href="@{/reportes}" class="card card-body h-100 text-decoration-none shadow-sm">
+                <h5>Reportes</h5><p class="text-muted mb-0">Estadísticas e ingresos</p>
+            </a>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

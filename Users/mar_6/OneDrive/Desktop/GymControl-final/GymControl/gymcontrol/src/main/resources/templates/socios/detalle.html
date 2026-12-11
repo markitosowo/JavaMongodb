@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Detalle de socio')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <header th:replace="~{fragments/layout :: header(${socio.nombre + ' ' + socio.apellido}, 'Detalle del socio')}"></header>
+
+    <div class="row g-3">
+        <!-- Datos personales -->
+        <div class="col-md-6">
+            <div class="card card-body h-100 shadow-sm">
+                <h5>Datos</h5>
+                <p class="mb-1"><strong>Correo:</strong> <span th:text="${socio.correo}"></span></p>
+                <p class="mb-1"><strong>Teléfono:</strong> <span th:text="${socio.telefono}"></span></p>
+                <p class="mb-1"><strong>Registro:</strong> <span th:text="${socio.fechaRegistro}"></span></p>
+                <p class="mb-1"><strong>Estado:</strong> <span th:text="${socio.estado}"></span></p>
+                <p class="mb-0"><strong>Entrenador:</strong>
+                    <span th:text="${entrenador != null} ? ${entrenador.nombre + ' ' + entrenador.apellido} : 'Sin entrenador'"></span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Membresía (documento embebido) -->
+        <div class="col-md-6">
+            <div class="card card-body h-100 shadow-sm">
+                <h5>Membresía</h5>
+                <p th:if="${socio.membresia == null}" class="text-muted mb-0">Sin membresía.</p>
+                <div th:if="${socio.membresia != null}">
+                    <p class="mb-1"><strong>Plan:</strong> <span th:text="${socio.membresia.nombrePlan}"></span></p>
+                    <p class="mb-1"><strong>Precio:</strong> $<span th:text="${socio.membresia.precio}"></span></p>
+                    <p class="mb-1"><strong>Inicio:</strong> <span th:text="${socio.membresia.fechaInicio}"></span></p>
+                    <p class="mb-1"><strong>Vence:</strong> <span th:text="${socio.membresia.fechaFin}"></span></p>
+                    <span class="badge" th:classappend="${socio.membresia.activa} ? 'bg-success' : 'bg-danger'"
+                          th:text="${socio.membresia.activa} ? 'Activa' : 'Vencida'"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Historial de pagos (@Query historialDeSocio) -->
+    <div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+        <h5 class="mb-0">Historial de pagos</h5>
+        <a th:href="@{/pagos/nuevo(socioId=${socio.id})}" class="btn btn-sm btn-success">+ Registrar pago</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-sm bg-white">
+            <thead class="table-light"><tr><th>Fecha</th><th>Concepto</th><th>Método</th><th>Monto</th></tr></thead>
+            <tbody>
+                <tr th:each="p : ${pagos}">
+                    <td th:text="${p.fecha}"></td>
+                    <td th:text="${p.concepto}"></td>
+                    <td th:text="${p.metodo}"></td>
+                    <td th:text="${'$' + p.monto}"></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(pagos)}"><td colspan="4" class="text-muted text-center">Sin pagos.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="d-flex gap-2 mt-3">
+        <a th:href="@{/socios/editar/{id}(id=${socio.id})}" class="btn btn-warning">Editar</a>
+        <a th:href="@{/socios}" class="btn btn-secondary">Volver</a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

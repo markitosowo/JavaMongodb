@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Pagos')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <div class="d-flex justify-content-between align-items-start">
+        <header th:replace="~{fragments/layout :: header('Pagos', 'Historial de pagos de los socios')}"></header>
+        <a th:href="@{/pagos/nuevo}" class="btn btn-primary">+ Registrar pago</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+
+    <!-- FILTRO por método de pago (usa @Query buscarPorMetodo) -->
+    <form th:action="@{/pagos}" method="get" class="row g-2 mb-3">
+        <div class="col-md-9">
+            <select name="metodo" class="form-select">
+                <option value="">Todos los métodos</option>
+                <option th:each="m : ${metodos}" th:value="${m}" th:text="${m}"
+                        th:selected="${m == metodoSel}"></option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-dark w-100">Filtrar</button>
+            <a th:href="@{/pagos}" class="btn btn-outline-secondary w-100">Limpiar</a>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle bg-white">
+            <thead class="table-light">
+                <tr><th>Fecha</th><th>Socio</th><th>Concepto</th><th>Método</th><th>Monto</th><th>Acciones</th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="p : ${pagos}">
+                    <td th:text="${p.fecha}"></td>
+                    <td><a th:href="@{/socios/detalle/{id}(id=${p.socioId})}" th:text="${p.nombreSocio}"></a></td>
+                    <td th:text="${p.concepto}"></td>
+                    <td><span class="badge bg-info text-dark" th:text="${p.metodo}"></span></td>
+                    <td th:text="${'$' + p.monto}"></td>
+                    <td class="text-nowrap">
+                        <a th:href="@{/pagos/editar/{id}(id=${p.id})}" class="btn btn-sm btn-outline-warning">Editar</a>
+                        <form th:action="@{/pagos/eliminar/{id}(id=${p.id})}" method="post" class="d-inline"
+                              onsubmit="return confirm('¿Eliminar este pago?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(pagos)}">
+                    <td colspan="6" class="text-center text-muted">No hay pagos registrados.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

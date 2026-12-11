@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Detalle de entrenador')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <header th:replace="~{fragments/layout :: header(${entrenador.nombre + ' ' + entrenador.apellido}, ${entrenador.especialidad})}"></header>
+
+    <div class="card card-body shadow-sm mb-4">
+        <p class="mb-1"><strong>Correo:</strong> <span th:text="${entrenador.correo}"></span></p>
+        <p class="mb-1"><strong>Teléfono:</strong> <span th:text="${entrenador.telefono}"></span></p>
+        <p class="mb-1"><strong>Registro:</strong> <span th:text="${entrenador.fechaRegistro}"></span></p>
+        <p class="mb-0"><strong>Estado:</strong> <span th:text="${entrenador.estado}"></span></p>
+    </div>
+
+    <!-- Socios asignados (@Query buscarPorEntrenador) -->
+    <h5>Socios asignados (<span th:text="${#lists.size(socios)}">0</span>)</h5>
+    <div class="table-responsive">
+        <table class="table table-sm bg-white">
+            <thead class="table-light"><tr><th>Nombre</th><th>Correo</th><th>Teléfono</th></tr></thead>
+            <tbody>
+                <tr th:each="s : ${socios}">
+                    <td><a th:href="@{/socios/detalle/{id}(id=${s.id})}" th:text="${s.nombre + ' ' + s.apellido}"></a></td>
+                    <td th:text="${s.correo}"></td>
+                    <td th:text="${s.telefono}"></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(socios)}"><td colspan="3" class="text-muted text-center">Sin socios asignados.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p class="form-text">Para asignar un socio, edita al socio y elige este entrenador.</p>
+
+    <div class="d-flex gap-2 mt-3">
+        <a th:href="@{/entrenadores/editar/{id}(id=${entrenador.id})}" class="btn btn-warning">Editar</a>
+        <a th:href="@{/entrenadores}" class="btn btn-secondary">Volver</a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

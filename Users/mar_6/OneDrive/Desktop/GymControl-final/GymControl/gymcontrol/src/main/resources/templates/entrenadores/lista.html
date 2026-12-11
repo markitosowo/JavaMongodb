@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Entrenadores')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <div class="d-flex justify-content-between align-items-start">
+        <header th:replace="~{fragments/layout :: header('Entrenadores', 'Administra a los entrenadores y sus especialidades')}"></header>
+        <a th:href="@{/entrenadores/nuevo}" class="btn btn-primary">+ Nuevo entrenador</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: alertas}"></div>
+
+    <!-- FILTRO por especialidad (usa @Query buscarPorEspecialidad) -->
+    <form th:action="@{/entrenadores}" method="get" class="row g-2 mb-3">
+        <div class="col-md-9">
+            <input type="text" name="especialidad" th:value="${especialidad}" class="form-control"
+                   placeholder="Filtrar por especialidad (ej. Yoga, Crossfit)...">
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-dark w-100">Filtrar</button>
+            <a th:href="@{/entrenadores}" class="btn btn-outline-secondary w-100">Limpiar</a>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle bg-white">
+            <thead class="table-light">
+                <tr><th>Nombre</th><th>Correo</th><th>Especialidad</th><th>Estado</th><th>Acciones</th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="e : ${entrenadores}">
+                    <td th:text="${e.nombre + ' ' + e.apellido}"></td>
+                    <td th:text="${e.correo}"></td>
+                    <td th:text="${e.especialidad}"></td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${e.estado?.name() == 'ACTIVO'} ? 'bg-success' : 'bg-secondary'"
+                              th:text="${e.estado}"></span>
+                    </td>
+                    <td class="text-nowrap">
+                        <a th:href="@{/entrenadores/detalle/{id}(id=${e.id})}" class="btn btn-sm btn-outline-info">Ver</a>
+                        <a th:href="@{/entrenadores/editar/{id}(id=${e.id})}" class="btn btn-sm btn-outline-warning">Editar</a>
+                        <form th:action="@{/entrenadores/eliminar/{id}(id=${e.id})}" method="post" class="d-inline"
+                              onsubmit="return confirm('¿Eliminar este entrenador?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(entrenadores)}">
+                    <td colspan="5" class="text-center text-muted">No se encontraron entrenadores.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
